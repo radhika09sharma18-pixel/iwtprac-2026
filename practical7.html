@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+</head>
+<body>
+
+    <h1>College Student Registration Form</h1>
+    <p>Please fill in your details below.</p>
+    <hr>
+
+    <form action="submit.html" method="post">
+
+        <h3>Personal Details</h3>
+
+        <label>Full Name:</label><br>
+        <input type="text" name="fullname" minlength="3" maxlength="40" required><br><br>
+
+        <label>Email Address:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <label>Password (8 to 15 characters):</label><br>
+        <input type="password" name="password" minlength="8" maxlength="15" required><br><br>
+
+        <label>Phone Number (10 digits):</label><br>
+        <input type="tel" name="phone" pattern="[0-9]{10}" maxlength="10" required><br><br>
+
+        <label>Age (17 to 30):</label><br>
+        <input type="number" name="age" min="17" max="30" required><br><br>
+
+        <label>Date of Birth:</label><br>
+        <input type="date" name="dob" min="1995-01-01" max="2009-12-31" required><br><br>
+
+        <label>Gender:</label><br>
+        <input type="radio" name="gender" value="male" required> Male<br>
+        <input type="radio" name="gender" value="female"> Female<br>
+        <input type="radio" name="gender" value="other"> Other<br><br>
+
+        <hr>
+
+        <h3>Course Details</h3>
+
+        <label>Select Course:</label><br>
+        <select name="course" required>
+            <option value="">-- Select --</option>
+            <option value="bca">BCA</option>
+            <option value="btech">B.Tech</option>
+            <option value="bsc">B.Sc IT</option>
+            <option value="mca">MCA</option>
+        </select><br><br>
+
+        <label>Facilities Needed:</label><br>
+        <input type="checkbox" name="hostel" value="yes"> Hostel<br>
+        <input type="checkbox" name="bus" value="yes"> College Bus<br>
+        <input type="checkbox" name="library" value="yes"> Library Card<br><br>
+
+        <label>Address (Minimum 10 characters):</label><br>
+        <textarea name="address" rows="4" cols="35" minlength="10" maxlength="200" required></textarea><br><br>
+
+        <input type="checkbox" name="agree" required> I confirm all details are correct.<br><br>
+
+        <input type="submit" value="Register">
+        <input type="reset" value="Reset">
+
+    </form>
+
+    <hr>
+    <p>&copy; 2026 ABC College</p>
+
+</body>
+</html>

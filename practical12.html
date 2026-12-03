@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Profile - Rohan Verma</title>
+    <style>
+        /* 1. INHERITANCE: font-family and color are inherited by all child elements */
+        body {
+            font-family: Arial, sans-serif;
+            color: #222222;
+            background-color: #f4f6f8;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* 2. ELEMENT SELECTORS (Lowest specificity: 0,0,1) */
+        header {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        h2 {
+            color: #003366;
+            border-bottom: 2px solid #003366;
+            padding-bottom: 4px;
+        }
+
+        p {
+            color: #333333; /* Overridden below to show specificity */
+        }
+
+        /* 3. CLASS SELECTORS (Medium specificity: 0,1,0) */
+        .profile-card {
+            width: 75%;
+            margin: 20px auto;
+            background-color: white;
+            padding: 20px;
+            border: 1px solid #cccccc;
+        }
+
+        .highlight {
+            color: darkgreen; /* Overrides element selector 'p' */
+            font-weight: bold;
+        }
+
+        /* 4. ID SELECTOR (High specificity: 1,0,0) */
+        #student-bio {
+            color: #444444;
+            background-color: #eef5ff;
+            padding: 10px;
+            border-left: 4px solid #003366;
+        }
+
+        /* SPECIFICITY DEMO: ID (1,0,0) beats Class (0,1,0) and Element (0,0,1) */
+        p.status {
+            color: orange;
+        }
+        #active-status {
+            color: green; /* Wins because ID has higher specificity than class */
+            font-weight: bold;
+        }
+
+        /* 5. ATTRIBUTE SELECTORS (Specificity: 0,1,0) */
+        a[target="_blank"] {
+            color: #0055cc;
+            font-weight: bold;
+        }
+
+        input[type="email"] {
+            padding: 6px;
+            border: 1px solid #003366;
+            width: 250px;
+        }
+
+        /* 6. COMBINED SELECTORS */
+        /* Descendant Combinator (space): all <li> inside .skills */
+        .skills li {
+            margin-bottom: 5px;
+        }
+
+        /* Child Combinator (>): direct <p> inside .contact-box */
+        .contact-box > p {
+            font-style: italic;
+        }
+
+        /* Grouping Selector (,): shares style across multiple elements */
+        footer, .note {
+            text-align: center;
+            font-size: 13px;
+            color: #666666;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Student Profile</h1>
+        <p style="color: #dbe9ff;">ABC College of Engineering</p>
+    </header>
+
+    <main class="profile-card">
+        <!-- ID Selector -->
+        <section>
+            <h2>Rohan Verma</h2>
+            <p id="student-bio">
+                B.Tech Computer Science student (3rd Year) interested in web development and databases.
+            </p>
+            <!-- Specificity Demo: Element < Class < ID -->
+            <p class="status" id="active-status">Status: Active Student (2026)</p>
+        </section>
+
+        <!-- Class & Descendant Combinator -->
+        <section class="skills">
+            <h2>Technical Skills</h2>
+            <ul>
+                <li class="highlight">HTML5 &amp; CSS3</li>
+                <li>JavaScript Basics</li>
+                <li>Python &amp; SQL</li>
+            </ul>
+        </section>
+
+        <!-- Attribute & Child Combinator -->
+        <section class="contact-box">
+            <h2>Links &amp; Contact</h2>
+            <p>Connect with me online or send a quick message:</p>
+            <ul>
+                <li>GitHub: <a href="https://github.com" target="_blank">github.com/rohanverma</a></li>
+                <li>College Email: <a href="mailto:rohan@abccollege.edu">rohan@abccollege.edu</a></li>
+            </ul>
+
+            <form onsubmit="event.preventDefault(); alert('Message sent!');">
+                <label for="visitor-email">Your Email:</label><br>
+                <input type="email" id="visitor-email" placeholder="you@example.com" required>
+                <button type="submit">Say Hi</button>
+            </form>
+        </section>
+
+        <p class="note">Last updated: December 2026</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ABC College Student Directory</p>
+    </footer>
+
+</body>
+</html>

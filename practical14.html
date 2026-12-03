@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Blossom Cafe - Food Menu</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff0f5; /* Light lavender-pink background */
+            color: #4a152c;
+            margin: 0;
+        }
+
+        /* Header using Flexbox (column direction) */
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #ff69b4; /* Hot pink */
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        /* Navigation bar using Flexbox (row direction + space-around) */
+        nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background-color: #ffb6c1; /* Light pink */
+            padding: 12px;
+        }
+
+        nav a {
+            color: #800040;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #d63384;
+            border-bottom: 2px solid #ff69b4;
+            padding-bottom: 5px;
+        }
+
+        /* FLEXBOX MENU CONTAINER: Wrapping, Spacing, and Alignment */
+        .menu-flex {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;           /* Wraps cards onto next line on small screens */
+            justify-content: center;   /* Centers items horizontally */
+            align-items: stretch;      /* Makes all cards in a row equal height */
+            gap: 20px;                 /* Space between cards */
+            margin-top: 20px;
+        }
+
+        /* FLEX ITEMS (Cards): Flex sizing + internal column Flexbox */
+        .food-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Pushes button to the bottom */
+            flex: 1 1 250px;                /* Grow: 1, Shrink: 1, Base width: 250px */
+            max-width: 300px;
+            background-color: #ffffff;
+            border: 2px solid #ff85c0;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .food-card h3 {
+            margin-top: 0;
+            color: #c2185b;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between; /* Puts price on left, tag on right */
+            align-items: center;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .price {
+            color: #e91e63;
+            font-size: 18px;
+        }
+
+        .tag {
+            background-color: #ffe4ec;
+            color: #ad1457;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        button {
+            background-color: #ff1493; /* Deep pink */
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #c71585;
+        }
+
+        footer {
+            background-color: #ff69b4;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Pink Blossom Cafe</h1>
+        <p>Sweet Treats &amp; Fresh Drinks Menu</p>
+    </header>
+
+    <nav>
+        <a href="#desserts">Cakes &amp; Pastries</a>
+        <a href="#drinks">Pink Drinks</a>
+        <a href="#snacks">Snacks</a>
+    </nav>
+
+    <main class="container">
+
+        <section id="desserts">
+            <h2>Our Special Pink Menu</h2>
+
+            <div class="menu-flex">
+
+                <!-- Item 1 -->
+                <div class="food-card">
+                    <div>
+                        <h3>Strawberry Cupcake</h3>
+                        <p>Soft vanilla sponge topped with fresh pink strawberry buttercream.</p>
+                    </div>
+                    <div>
+                        <div class="price-row">
+                            <span class="price">₹120</span>
+                            <span class="tag">Bestseller</span>
+                        </div>
+                        <button onclick="alert('Added Strawberry Cupcake to order!')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="food-card">
+                    <div>
+                        <h3>Rose Milkshake</h3>
+                        <p>Chilled creamy milkshake flavored with sweet rose syrup and ice cream.</p>
+                    </div>
+                    <div>
+                        <div class="price-row">
+                            <span class="price">₹150</span>
+                            <span class="tag">Cold Drink</span>
+                        </div>
+                        <button onclick="alert('Added Rose Milkshake to order!')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="food-card">
+                    <div>
+                        <h3>Pink Velvet Donut</h3>
+                        <p>Glazed donut dipped in pink white-chocolate and rainbow sprinkles.</p>
+                    </div>
+                    <div>
+                        <div class="price-row">
+                            <span class="price">₹90</span>
+                            <span class="tag">Sweet</span>
+                        </div>
+                        <button onclick="alert('Added Pink Velvet Donut to order!')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="food-card">
+                    <div>
+                        <h3>Raspberry Macarons</h3>
+                        <p>Box of 4 crispy almond cookies filled with tangy raspberry jam.</p>
+                    </div>
+                    <div>
+                        <div class="price-row">
+                            <span class="price">₹220</span>
+                            <span class="tag">Chef Special</span>
+                        </div>
+                        <button onclick="alert('Added Raspberry Macarons to order!')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="food-card">
+                    <div>
+                        <h3>Berry Waffle</h3>
+                        <p>Warm crispy waffle served with whipped cream and strawberry slices.</p>
+                    </div>
+                    <div>
+                        <div class="price-row">
+                            <span class="price">₹180</span>
+                            <span class="tag">Fresh</span>
+                        </div>
+                        <button onclick="alert('Added Berry Waffle to order!')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="food-card">
+                    <div>
+                        <h3>Pink Lemonade</h3>
+                        <p>Refreshing fizzy lemon drink mixed with cranberry juice and mint.</p>
+                    </div>
+                    <div>
+                        <div class="price-row">
+                            <span class="price">₹110</span>
+                            <span class="tag">Refreshing</span>
+                        </div>
+                        <button onclick="alert('Added Pink Lemonade to order!')">Order Now</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Pink Blossom Cafe &bull; Made with HTML &amp; CSS Flexbox</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product &amp; Service Cards - CSS Box Model</title>
+    <style>
+        /* Apply border-box globally so padding & borders stay inside width/height */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #1e293b;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Main wrapper centered with margin: auto */
+        .cards-wrapper {
+            width: 90%;
+            max-width: 960px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Individual Product/Service Card */
+        .card {
+            display: inline-block;
+            vertical-align: top;
+            width: 280px;              /* Exact outer width thanks to box-sizing */
+            height: 360px;             /* Fixed uniform height */
+            background-color: #ffffff; /* Card background */
+            border: 2px solid #cbd5e1; /* Solid border */
+            border-radius: 8px;
+            padding: 20px;             /* Inner spacing */
+            margin: 12px;              /* Outer spacing between cards */
+            text-align: left;
+        }
+
+        /* Highlighted featured card */
+        .featured-card {
+            background-color: #eff6ff;
+            border: 2px solid #2563eb;
+        }
+
+        /* Top banner inside each card */
+        .card-banner {
+            width: 100%;
+            height: 90px;
+            background-color: #dbeafe;
+            border: 1px dashed #2563eb;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #16a34a;
+            margin: 8px 0;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 10px;
+            background-color: #2563eb;
+            color: #ffffff;
+            text-align: center;
+            text-decoration: none;
+            border: 1px solid #1d4ed8;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            background-color: #1e293b;
+            color: #ffffff;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Campus Tech Services</h1>
+        <p>Affordable Web &amp; IT Packages for Students</p>
+    </header>
+
+    <main class="cards-wrapper">
+
+        <!-- Card 1 -->
+        <div class="card">
+            <div class="card-banner">BASIC PLAN</div>
+            <h3>Portfolio Website</h3>
+            <div class="price">₹499</div>
+            <p>Single-page personal resume website built with clean HTML5 and CSS3.</p>
+            <a href="#" class="btn" onclick="alert('Basic Plan Selected!')">Select Plan</a>
+        </div>
+
+        <!-- Card 2 (Featured) -->
+        <div class="card featured-card">
+            <div class="card-banner">MOST POPULAR</div>
+            <h3>Project Hosting</h3>
+            <div class="price">₹999 / yr</div>
+            <p>Fast cloud hosting with free SSL certificate and custom domain setup.</p>
+            <a href="#" class="btn" onclick="alert('Popular Plan Selected!')">Select Plan</a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+            <div class="card-banner">PRO SUPPORT</div>
+            <h3>Code Debugging</h3>
+            <div class="price">₹299 / hr</div>
+            <p>One-on-one mentoring to fix layout bugs, forms, and responsive issues.</p>
+            <a href="#" class="btn" onclick="alert('Pro Support Selected!')">Select Plan</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Campus Tech Services</p>
+    </footer>
+
+</body>
+</html>

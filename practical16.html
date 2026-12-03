@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Pseudo-Classes &amp; Pseudo-Elements Demo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #222222;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* ::selection pseudo-element: styles highlighted text */
+        ::selection {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        header {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* ::before and ::after decorative stars around header title */
+        header h1::before {
+            content: "★ ";
+            color: #facc15;
+        }
+
+        header h1::after {
+            content: " ★";
+            color: #facc15;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 850px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border: 1px solid #cbd5e1;
+        }
+
+        /* ::first-letter pseudo-element: drop-cap effect on intro paragraph */
+        .intro::first-letter {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1e3a8a;
+            float: left;
+            margin-right: 8px;
+            line-height: 1;
+        }
+
+        /* Functional ::after on external links without changing HTML */
+        a[target="_blank"]::after {
+            content: " ↗";
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        /* Link Pseudo-Classes: :hover and :active */
+        a {
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: #1e3a8a;
+        }
+
+        a:active {
+            color: #dc2626;
+        }
+
+        /* Structural Pseudo-Classes: :first-child and :nth-child() */
+        .schedule-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .schedule-list li {
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 6px;
+        }
+
+        /* Zebra striping using :nth-child(even) */
+        .schedule-list li:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Highlight first item using :first-child + ::after badge */
+        .schedule-list li:first-child {
+            border-left: 4px solid #16a34a;
+            font-weight: bold;
+        }
+
+        .schedule-list li:first-child::after {
+            content: " [NEXT SESSION]";
+            color: #16a34a;
+            font-size: 12px;
+        }
+
+        /* Decorative Blockquote using ::before and ::after quotation marks */
+        blockquote {
+            background-color: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 12px 16px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        blockquote::before {
+            content: "“";
+            font-size: 24px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        blockquote::after {
+            content: "”";
+            font-size: 24px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        /* Form Pseudo-Classes (:focus, :valid) & Functional ::after asterisk */
+        label.req::after {
+            content: " *";
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0 12px;
+            border: 2px solid #cbd5e1;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+            background-color: #f0f9ff;
+        }
+
+        input:valid {
+            border-color: #16a34a;
+        }
+
+        button {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            padding: 10px 18px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #2563eb;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        footer {
+            text-align: center;
+            padding: 12px;
+            background-color: #1e3a8a;
+            color: #ffffff;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Campus Web Study Group</h1>
+        <p>Weekly Peer Learning &amp; Coding Sessions</p>
+    </header>
+
+    <main class="container">
+
+        <section>
+            <h2>Welcome Note</h2>
+            <p class="intro">
+                Welcome to our student-led study group! Every week we gather to practice frontend development, review class assignments, and share helpful coding resources.
+            </p>
+
+            <blockquote>
+                Consistent daily practice is the easiest way to master HTML and CSS.
+            </blockquote>
+        </section>
+
+        <section>
+            <h2>Upcoming Topics</h2>
+            <ul class="schedule-list">
+                <li>Friday: CSS Pseudo-Classes &amp; Pseudo-Elements</li>
+                <li>Monday: Responsive Flexbox Layouts</li>
+                <li>Wednesday: HTML5 Forms &amp; Input Validation</li>
+                <li>Friday: Mini Project Showcase</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Helpful Reference</h2>
+            <p>
+                Read the official documentation on 
+                <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements" target="_blank">MDN Web Docs</a> 
+                before attending Friday's workshop.
+            </p>
+        </section>
+
+        <section>
+            <h2>Quick Seat Reservation</h2>
+            <form onsubmit="event.preventDefault(); alert('Seat reserved!');">
+                <label for="name" class="req">Student Name</label>
+                <input type="text" id="name" placeholder="Enter your full name" minlength="3" required>
+
+                <label for="email" class="req">College Email</label>
+                <input type="email" id="email" placeholder="student@college.edu" required>
+
+                <button type="submit">Reserve My Seat</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Campus Web Study Group</p>
+    </footer>
+
+</body>
+</html>

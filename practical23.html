@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ABC College Student Portal - Updated December 2026 Exam Schedule, Notices, and Help Desk">
+    <title>ABC College Portal | Updated Dec 2026</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f8;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Accessible Keyboard Skip Link */
+        .skip-link {
+            position: absolute;
+            left: -999px;
+            background-color: #facc15;
+            color: #000000;
+            padding: 8px 12px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+            top: 10px;
+        }
+
+        a:focus, button:focus, input:focus, select:focus {
+            outline: 3px solid #f59e0b;
+            outline-offset: 2px;
+        }
+
+        header {
+            background-color: #0f294a;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.6rem;
+        }
+
+        nav {
+            background-color: #1d4ed8;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 960px;
+            margin: 20px auto;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .update-tag {
+            display: inline-block;
+            background-color: #dcfce7;
+            color: #166534;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Two-Column Grid for Tablets & Desktops */
+        .grid-row {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-row {
+                flex-direction: row;
+            }
+            .grid-col {
+                flex: 1;
+            }
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            border: 1px solid #64748b;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #0f294a;
+            color: #ffffff;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .feedback {
+            display: none;
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #166534;
+            padding: 10px;
+            margin-top: 12px;
+            border-radius: 4px;
+        }
+
+        footer {
+            background-color: #0f294a;
+            color: #ffffff;
+            text-align: center;
+            padding: 14px;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #93c5fd;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header id="top">
+        <h1>ABC College Student Portal</h1>
+        <p>Department of Computer Science &amp; Engineering</p>
+    </header>
+
+    <nav aria-label="Primary Navigation">
+        <a href="#notices">Updated Notices</a>
+        <a href="#resources">Study Resources</a>
+        <a href="#helpdesk">Student Help Desk</a>
+    </nav>
+
+    <main id="main-content" class="container">
+
+        <!-- Updated Content Section -->
+        <section id="notices" class="card" aria-labelledby="notices-heading">
+            <span class="update-tag">Last Updated: December 3, 2026</span>
+            <h2 id="notices-heading">December 2026 Examination &amp; Event Notices</h2>
+            <ul>
+                <li><strong>Practical Exams:</strong> Scheduled from December 10 to December 14, 2026 in Computer Labs 1 &amp; 2.</li>
+                <li><strong>End-Semester Theory Exams:</strong> Begin on December 18, 2026 (Admit cards available at the admin block).</li>
+                <li><strong>Winter Workshop:</strong> Web Accessibility &amp; Git Deployment session on December 8, 2026.</li>
+            </ul>
+        </section>
+
+        <!-- Responsive 2-Column Section -->
+        <div class="grid-row">
+
+            <!-- Verified & Fixed Links -->
+            <section id="resources" class="card grid-col" aria-labelledby="resources-heading">
+                <h2 id="resources-heading">Verified Student Links</h2>
+                <ul>
+                    <li>
+                        <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">
+                            W3C HTML Markup Validator
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener noreferrer">
+                            W3C CSS Validation Service
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:support@abccollege.edu">Email Academic Office</a>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Accessible Help Desk Form -->
+            <section id="helpdesk" class="card grid-col" aria-labelledby="help-heading">
+                <h2 id="help-heading">Student Help Desk</h2>
+                <form id="queryForm">
+                    <label for="roll-number">Roll Number (Required):</label>
+                    <input type="text" id="roll-number" name="roll_number" placeholder="e.g., CS2026012" required>
+
+                    <label for="category">Query Category (Required):</label>
+                    <select id="category" name="category" required>
+                        <option value="">-- Select Category --</option>
+                        <option value="admit-card">Exam Admit Card</option>
+                        <option value="attendance">Attendance Correction</option>
+                        <option value="portal">Portal Technical Issue</option>
+                    </select>
+
+                    <button type="submit">Submit Request</button>
+                </form>
+
+                <div id="status-msg" class="feedback" role="alert" tabindex="-1">
+                    Thank you! Your maintenance/support request has been logged.
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ABC College &bull; <a href="#top">Back to Top</a></p>
+    </footer>
+
+    <script>
+        document.getElementById("queryForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            var msg = document.getElementById("status-msg");
+            msg.style.display = "block";
+            msg.focus();
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC College Website</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #222222;
+        }
+
+        header {
+            background-color: #003366;
+            color: #ffffff;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav {
+            margin-top: 8px;
+        }
+
+        nav a {
+            color: #ffffff;
+            margin: 0 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 960px;
+            margin: 20px auto;
+        }
+
+        /* Fixed horizontal card alignment using Flexbox */
+        .card-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            flex: 1 1 250px;
+            background-color: #ffffff;
+            padding: 15px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #003366;
+        }
+
+        footer {
+            background-color: #003366;
+            color: #ffffff;
+            text-align: center;
+            padding: 12px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ABC College of Engineering</h1>
+        <nav aria-label="Primary Navigation">
+            <!-- Fixed anchor ID (#courses) -->
+            <a href="#courses">Courses</a>
+            <!-- Fixed external URL with https:// -->
+            <a href="https://www.ugc.gov.in" target="_blank" rel="noopener noreferrer">UGC Portal</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="courses">
+            <h2>Our Programs</h2>
+
+            <div class="card-row">
+                <div class="card">
+                    <h3>B.Tech CSE</h3>
+                    <p>4-year undergraduate computer science program.</p>
+                </div>
+
+                <div class="card">
+                    <h3>BCA</h3>
+                    <p>3-year computer applications degree.</p>
+                </div>
+
+                <div class="card">
+                    <h3>M.Tech AI</h3>
+                    <p>2-year postgraduate artificial intelligence program.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ABC College</p>
+    </footer>
+
+</body>
+</html>

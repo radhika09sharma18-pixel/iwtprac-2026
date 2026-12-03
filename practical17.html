@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Campus Club - CSS Transforms, Transitions &amp; Animations</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* =========================================================
+           1. KEYFRAME ANIMATIONS (@keyframes)
+           ========================================================= */
+        /* Slide-down entrance animation for header text */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Continuous gentle pulse animation for live badge */
+        @keyframes pulseBadge {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        /* Floating up-and-down animation for decorative icon */
+        @keyframes floatIcon {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Header */
+        header {
+            background-color: #312e81;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .live-badge {
+            display: inline-block;
+            background-color: #f59e0b;
+            color: #111827;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-top: 10px;
+            animation: pulseBadge 1.8s infinite ease-in-out;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 25px auto;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #312e81;
+            margin-bottom: 20px;
+        }
+
+        /* =========================================================
+           2. CARDS WITH TRANSITIONS & TRANSFORMS
+           ========================================================= */
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            width: 290px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            overflow: hidden;
+            /* Smooth transition for transform and shadow */
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* Card lifts upward on hover */
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+            border-color: #4f46e5;
+        }
+
+        /* =========================================================
+           3. IMAGES WITH ZOOM & ROTATE TRANSFORMS
+           ========================================================= */
+        .img-box {
+            width: 100%;
+            height: 170px;
+            overflow: hidden; /* Keeps zoomed image inside card frame */
+            background-color: #e0e7ff;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        /* Image zooms in and tilts slightly when hovering over the card */
+        .card:hover .img-box img {
+            transform: scale(1.12) rotate(2deg);
+        }
+
+        .card-body {
+            padding: 16px;
+        }
+
+        .card-body h3 {
+            margin-top: 0;
+            color: #1e1b4b;
+        }
+
+        /* =========================================================
+           4. BUTTONS WITH TRANSITIONS & ACTIVE PRESS TRANSFORM
+           ========================================================= */
+        .btn {
+            display: inline-block;
+            background-color: #4f46e5;
+            color: #ffffff;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #3730a3;
+            transform: scale(1.05);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* =========================================================
+           5. INTERACTIVE FLOATING BADGE & ROTATING GEAR ICON
+           ========================================================= */
+        .showcase-box {
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .floating-star {
+            display: inline-block;
+            font-size: 32px;
+            animation: floatIcon 2.2s infinite ease-in-out;
+        }
+
+        .spin-box {
+            display: inline-block;
+            background-color: #eef2ff;
+            border: 2px dashed #4f46e5;
+            color: #312e81;
+            padding: 12px 20px;
+            margin: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.5s ease, background-color 0.3s ease;
+        }
+
+        .spin-box:hover {
+            transform: rotate(360deg);
+            background-color: #c7d2fe;
+        }
+
+        footer {
+            background-color: #312e81;
+            color: #ffffff;
+            text-align: center;
+            padding: 14px;
+            margin-top: 35px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Creative Design &amp; Motion Club</h1>
+        <p>Interactive Workshops on CSS Transforms, Transitions &amp; Animations</p>
+        <span class="live-badge">Registrations Open 2026</span>
+    </header>
+
+    <main class="container">
+
+        <h2 class="section-title">Upcoming Interactive Workshops</h2>
+
+        <div class="card-grid">
+
+            <!-- Card 1 -->
+            <article class="card">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&auto=format&fit=crop" alt="Laptop displaying web development code">
+                </div>
+                <div class="card-body">
+                    <h3>CSS Transforms</h3>
+                    <p>Learn how to scale, rotate, skew, and translate elements smoothly in 2D and 3D space.</p>
+                    <button class="btn" onclick="alert('Enrolled in CSS Transforms!')">Join Session</button>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="card">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&auto=format&fit=crop" alt="Clean frontend code on screen">
+                </div>
+                <div class="card-body">
+                    <h3>Smooth Transitions</h3>
+                    <p>Control timing functions, delays, and hover state changes for buttons, cards, and links.</p>
+                    <button class="btn" onclick="alert('Enrolled in Smooth Transitions!')">Join Session</button>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="card">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=500&auto=format&fit=crop" alt="UI wireframe sketches on desk">
+                </div>
+                <div class="card-body">
+                    <h3>Keyframe Animations</h3>
+                    <p>Build multi-step looping animations using <code>@keyframes</code> without writing JavaScript.</p>
+                    <button class="btn" onclick="alert('Enrolled in Keyframe Animations!')">Join Session</button>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- Extra Interactive Transform Demo -->
+        <section class="showcase-box">
+            <div class="floating-star">&#9733;</div>
+            <h3>Hover Interaction Zone</h3>
+            <p>Hover over the badge below to trigger a 360-degree CSS rotate transition:</p>
+            <div class="spin-box">Hover Me to Spin!</div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Creative Design &amp; Motion Club &bull; Pure HTML5 &amp; CSS3</p>
+    </footer>
+
+</body>
+</html>

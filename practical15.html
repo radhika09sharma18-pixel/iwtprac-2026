@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Chronicle - Responsive News Portal</title>
+    <style>
+        /* Base Setup & Relative Units (rem = relative to root 16px) */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px; /* 1rem = 16px on mobile */
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #222222;
+            line-height: 1.5;
+        }
+
+        /* Header using Viewport Units (vh & vw) */
+        header {
+            background-color: #b91c1c; /* News red */
+            color: #ffffff;
+            min-height: 16vh;         /* Viewport height */
+            padding: 1.5rem 4vw;      /* Relative & viewport width padding */
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin: 0;
+            letter-spacing: 0.05em;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            margin: 0.4rem 0 0;
+        }
+
+        /* Mobile-First Navigation (Stacked on small screens) */
+        nav {
+            background-color: #1f2937;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border-bottom: 1px solid #374151;
+        }
+
+        nav a:hover {
+            background-color: #b91c1c;
+        }
+
+        /* Main Container using Percentage & Viewport Width */
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 1.5rem auto;
+        }
+
+        /* Hero / Breaking News Banner using vh */
+        .breaking-news {
+            background-color: #ffffff;
+            border-left: 0.35rem solid #b91c1c;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            min-height: 20vh;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #b91c1c;
+            color: #ffffff;
+            font-size: 0.75rem;
+            padding: 0.2em 0.6em; /* em unit relative to font-size */
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Mobile-First Layout: 1 Column on Phones */
+        .news-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .articles-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .news-card, .sidebar {
+            background-color: #ffffff;
+            padding: 1.25rem;
+            border: 1px solid #dddddd;
+        }
+
+        .news-card h3, .sidebar h3 {
+            margin-top: 0;
+            color: #111827;
+            font-size: 1.2rem;
+        }
+
+        .meta {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-bottom: 0.6rem;
+        }
+
+        footer {
+            background-color: #1f2937;
+            color: #ffffff;
+            text-align: center;
+            padding: 1.25rem 4vw;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* =========================================================
+           BREAKPOINT 1: TABLETS (min-width: 600px)
+           ========================================================= */
+        @media (min-width: 600px) {
+            html {
+                font-size: 17px; /* Scales up all rem units smoothly */
+            }
+
+            /* Horizontal Navigation on Tablets & Up */
+            nav {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            nav a {
+                border-bottom: none;
+                border-right: 1px solid #374151;
+            }
+
+            /* 2-Column Article Grid on Tablets */
+            .articles-grid {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .news-card {
+                flex: 1 1 45%; /* 2 cards per row */
+            }
+        }
+
+        /* =========================================================
+           BREAKPOINT 2: DESKTOPS (min-width: 992px)
+           ========================================================= */
+        @media (min-width: 992px) {
+            html {
+                font-size: 18px;
+            }
+
+            header h1 {
+                font-size: 2.3rem;
+            }
+
+            /* Side-by-side Main Content (70%) + Sidebar (30%) on Desktop */
+            .news-layout {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+
+            .articles-grid {
+                width: 70%;
+            }
+
+            .sidebar {
+                width: 30%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>THE DAILY CHRONICLE</h1>
+        <p>Trusted Campus, City &amp; Technology News &bull; December 2026</p>
+    </header>
+
+    <nav aria-label="News Categories">
+        <a href="#top-stories">Top Stories</a>
+        <a href="#tech">Technology</a>
+        <a href="#campus">Campus</a>
+        <a href="#sports">Sports</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- Breaking News Section -->
+        <section class="breaking-news">
+            <span class="badge">Breaking News</span>
+            <h2>New National AI &amp; Robotics Research Center Inaugurated in Chandigarh</h2>
+            <p class="meta">Updated 20 mins ago &bull; By Staff Reporter</p>
+            <p>
+                Students and researchers across northern India will now have free access to high-performance GPU labs and innovation grants starting January 2027.
+            </p>
+        </section>
+
+        <!-- Responsive Layout: Stacked on Mobile, Grid + Sidebar on Desktop -->
+        <div class="news-layout" id="top-stories">
+
+            <section class="articles-grid" aria-label="Latest Articles">
+                <article class="news-card" id="tech">
+                    <h3>Web Standards 2026: Why Mobile-First Design Matters</h3>
+                    <p class="meta">Technology &bull; 2 hours ago</p>
+                    <p>Over 70% of news readers browse on smartphones. Developers rely on fluid units and CSS breakpoints to keep articles readable on every screen.</p>
+                </article>
+
+                <article class="news-card" id="campus">
+                    <h3>Inter-University Coding Hackathon Announces Finalists</h3>
+                    <p class="meta">Campus &bull; 4 hours ago</p>
+                    <p>Forty student teams qualified for the 24-hour grand finale scheduled to take place next week at the main auditorium.</p>
+                </article>
+
+                <article class="news-card" id="sports">
+                    <h3>University Cricket Team Wins Regional Championship</h3>
+                    <p class="meta">Sports &bull; 6 hours ago</p>
+                    <p>A thrilling final-over chase helped the home side lift the trophy after a five-year wait.</p>
+                </article>
+
+                <article class="news-card">
+                    <h3>City Metro Expansion Phase II Gets Final Approval</h3>
+                    <p class="meta">Local &bull; Yesterday</p>
+                    <p>New stations connecting major educational hubs and IT parks are expected to ease daily student commuting.</p>
+                </article>
+            </section>
+
+            <!-- Sidebar moves from bottom (mobile/tablet) to right side (desktop) -->
+            <aside class="sidebar">
+                <h3>Trending Headlines</h3>
+                <ul>
+                    <li>Semester Exam Datesheet Released</li>
+                    <li>5 Tips for Writing Clean Responsive CSS</li>
+                    <li>Winter Weather Advisory for North India</li>
+                    <li>Scholarship Portal Deadline Extended</li>
+                </ul>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 The Daily Chronicle News Portal &bull; Optimized for Mobile, Tablet &amp; Desktop</p>
+    </footer>
+
+</body>
+</html>

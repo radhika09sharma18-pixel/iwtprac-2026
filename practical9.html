@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ABC College Student Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #003366;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        nav {
+            background-color: #0055a5;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+        .box {
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #003366;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0055a5;
+        }
+        .msg {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #c3e6cb;
+            display: none;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #003366;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ABC College Student Portal</h1>
+        <p>Welcome, Student!</p>
+    </header>
+
+    <nav>
+        <a href="#notices">Notices</a>
+        <a href="#courses">My Courses</a>
+        <a href="#help">Help Desk</a>
+    </nav>
+
+    <div class="container">
+
+        <section id="notices" class="box">
+            <h2>Important Notices</h2>
+            <ul>
+                <li>Semester exams start from 15th December 2026.</li>
+                <li>Last date for fee submission is 10th December 2026.</li>
+            </ul>
+            <button onclick="alert('All notices are up to date!')">Check for Updates</button>
+        </section>
+
+        <section id="courses" class="box">
+            <h2>My Enrolled Courses</h2>
+            <p>1. Web Development (CS101)</p>
+            <p>2. Database Management (CS102)</p>
+        </section>
+
+        <section id="help">
+            <h2>Student Query Form</h2>
+            <form onsubmit="showMessage(event)">
+                <label>Roll Number:</label>
+                <input type="text" placeholder="Enter your roll number" required>
+
+                <label>Issue Type:</label>
+                <select required>
+                    <option value="">-- Choose Issue --</option>
+                    <option>Attendance</option>
+                    <option>Exam Form</option>
+                    <option>Library</option>
+                </select>
+
+                <button type="submit">Submit Query</button>
+            </form>
+
+            <div id="feedback" class="msg">
+                Success! Your query has been sent to the college office.
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ABC College</p>
+    </footer>
+
+    <script>
+        function showMessage(event) {
+            event.preventDefault();
+            document.getElementById("feedback").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ABC College Website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4
+        }
+
+        header {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        /* Bug: Missing flex/grid causes cards to stack awkwardly instead of aligning side-by-side */
+        .courses {
+            width: 80%;
+            margin: 20px auto;
+        }
+
+        .card {
+            width: 30%;
+            background: white;
+            padding: 15px;
+            border: 1px solid #ccc;
+            /* Bug: Invalid CSS property name & missing semicolon */
+            backgroud-color: #ffffff
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ABC College of Engineering</h1>
+        <nav>
+            <!-- Bug: Broken anchor link (#course instead of #courses) -->
+            <a href="#course">Courses</a>
+            <!-- Bug: Missing protocol (https://) causes relative 404 error -->
+            <a href="www.ugc.gov.in">UGC Portal</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="courses" class="courses">
+            <h2>Our Programs</h2>
+
+            <div class="card">
+                <h3>B.Tech CSE</h3>
+                <!-- Bug: Unclosed <p> tag -->
+                <p>4-year undergraduate computer science program.
+            </div>
+
+            <div class="card">
+                <h3>BCA</h3>
+                <p>3-year computer applications degree.</p>
+            </div>
+
+            <div class="card">
+                <h3>M.Tech AI</h3>
+                <p>2-year postgraduate artificial intelligence program.</p>
+            </div>
+        <!-- Bug: Missing closing </section> tag -->
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ABC College</p>
+    </footer>
+
+</body>
+</html>

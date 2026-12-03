@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My College Hobby Club</title>
+
+    <!-- 1. EXTERNAL CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 2. INTERNAL CSS -->
+    <style>
+        /* Element Selector */
+        h2 {
+            color: #004488;
+            font-size: 24px;
+            text-decoration: underline;
+        }
+
+        /* Class Selector */
+        .highlight-box {
+            background-color: rgb(230, 242, 255);
+            border-left: 4px solid #004488;
+            padding: 12px;
+            margin: 15px 0;
+        }
+
+        /* ID Selector */
+        #special-note {
+            font-style: italic;
+            font-weight: bold;
+            color: darkred;
+            font-size: 1.1em; /* Relative unit */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3. INLINE CSS -->
+    <header style="background-color: navy; color: white; text-align: center; padding: 15px;">
+        <h1 style="margin: 0; letter-spacing: 2px;">ABC College Coding Club</h1>
+        <p style="font-size: 14px;">Learn, Code, and Build Together</p>
+    </header>
+
+    <div class="container">
+        <h2>About Our Club</h2>
+        <p class="intro-text">
+            Welcome to the official page of the Coding Club. We meet every Friday to practice HTML, CSS, and programming basics.
+        </p>
+
+        <div class="highlight-box">
+            <h3>Upcoming Workshop</h3>
+            <p>Topic: Introduction to Web Design</p>
+            <p id="special-note">Note: Please bring your own laptops!</p>
+        </div>
+
+        <h2>Club Rules</h2>
+        <ul>
+            <li>Be on time for sessions.</li>
+            <li>Help fellow beginners.</li>
+            <li>Keep the lab clean.</li>
+        </ul>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ABC College Coding Club</p>
+    </footer>
+
+</body>
+</html>
